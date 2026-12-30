@@ -145,6 +145,8 @@ header>a:last-child{padding:10px 0;font-weight:600;font-size:17px}
 .talk{padding-block:clamp(72px,8vw,128px)}
 .talk .in{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:end;justify-content:space-between}
 .talk p a{color:var(--text)}
+.signup{flex:0 1 auto;max-width:100%}
+.signup.open{flex:0 1 560px;min-height:280px}
 .talk p{margin-top:18px;max-width:32em;color:#C9CDD4}
 .mail{display:inline-block;padding:18px 30px;border-radius:99px;background:var(--orange);color:#1A0A00;font-size:clamp(19px,2vw,24px);font-weight:750;text-decoration:none;letter-spacing:-.015em}
 .mail:hover{background:#FF7A40}
@@ -178,7 +180,7 @@ footer p+p{margin-top:10px}
  <div class="say">
   <h1>Television, done well.</h1>
   <div><p class="lede">Watch the game, then pick up last night’s movie where you left off. TVWell puts live TV and your own movies and shows in one app for Apple TV, iPhone and iPad.</p>
-  <p class="ask"><a class="mail" href="mailto:daniel@tvwell.app?subject=Tell%20me%20when%20TVWell%20is%20ready">Tell me when it’s ready</a><span>In development. Use it with an HDHomeRun tuner, a Plex Media Server, or both.</span></p></div>
+  <p class="ask"><a class="mail join" href="https://stats.sender.net/forms/eElxJg/view">Tell me when it’s ready</a><span>In development. Use it with an HDHomeRun tuner, a Plex Media Server, or both.</span></p></div>
  </div>
  <div class="tv">
   <div class="bezel"><div class="ui"><div class="stage" role="group" aria-label="TVWell's Home screen on Apple TV: one large picture above a row called Right now, mixing live TV and your own movies and shows">
@@ -238,17 +240,51 @@ footer p+p{margin-top:10px}
  
 </div></section>
 <section class="talk" id="contact"><div class="in">
- <div><h2>Be there when it’s ready</h2><p>TVWell is made by an independent developer. Send an email to hear when it’s ready, or to share a question or an idea: <a href="mailto:daniel@tvwell.app">daniel@tvwell.app</a></p></div>
- <a class="mail" href="mailto:daniel@tvwell.app?subject=Tell%20me%20when%20TVWell%20is%20ready">Tell me when it’s ready</a>
+ <div><h2>Be there when it’s ready</h2><p>TVWell is made by an independent developer. Join the list to hear when it’s ready. To share a question or an idea, write to <a href="mailto:daniel@tvwell.app">daniel@tvwell.app</a>.</p></div>
+ <div class="signup"><a class="mail join" href="https://stats.sender.net/forms/eElxJg/view">Tell me when it’s ready</a></div>
 </div></section>
 </main>
 <dialog class="view" aria-label="Larger picture"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
 <footer><div class="in">
  <p>Pictures show a preview of TVWell’s design, which is still being built. The movies, shows and channels in them are made up, and are not affiliated with any real film, show or station.</p>
  <p>TVWell is an independent app. It is not affiliated with, sponsored by or endorsed by Plex or SiliconDust. Plex and Plex Media Server are trademarks of Plex and used under a license. HDHomeRun is a registered trademark of Silicondust USA, Inc. Apple TV, iPhone, iPad and Mac are trademarks of Apple Inc.</p>
- <p>This page has no ads or analytics and sets no cookies of its own. ©&nbsp;2026 TVWell</p>
+ <p>This page has no ads or analytics and sets no cookies of its own. The sign-up form comes from Sender, the service that keeps the mailing list, and loads only when you press “Tell me when it’s ready”. Sender counts how often the form is opened and stores the email address you enter. ©&nbsp;2026 TVWell</p>
 </div></footer>
 <script>
+(() => {
+ // The mailing list form loads from Sender only when someone asks for it.
+ const box = document.querySelector('.signup'), again = box.innerHTML;
+ let state = '';
+ const see = () => box.scrollIntoView({block: 'center'});
+ const start = () => {
+  state = 'loading';
+  box.classList.add('open');
+  box.innerHTML = '<div class="sender-form-field" style="text-align:left" data-sender-form-id="70cd25b459404c7anL3"></div>';
+  window.Sender = 'sender';
+  window.sender = window.sender || function () { (sender.q = sender.q || []).push(arguments); };
+  sender.l = Date.now();
+  sender.on = (event, callback) => { sender.listeners = sender.listeners || {}; (sender.listeners[event] = sender.listeners[event] || []).push(callback); };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://cdn.sender.net/accounts_resources/universal.js';
+  document.head.append(s);
+  sender('e59823e8918757');
+  const began = Date.now(), wait = setInterval(() => {
+   const input = box.querySelector('input');
+   if (input) { clearInterval(wait); state = 'ready'; see(); input.focus({preventScroll: true}); }
+   else if (Date.now() - began > 8000) {
+    // Blocked or offline: the button comes back as a plain link to the same form.
+    clearInterval(wait); state = 'failed'; box.classList.remove('open'); box.innerHTML = again;
+   }
+  }, 150);
+ };
+ document.addEventListener('click', e => {
+  if (!e.target.closest('.join') || state === 'failed' || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  if (!state) start();
+  see();
+ });
+})();
 (() => {
  // Home: the large picture follows the card you point at, as it does with the remote.
  const layers = [...document.querySelectorAll('.layer')], cards = [...document.querySelectorAll('.stage .card')], glow = document.querySelectorAll('.glow img');
