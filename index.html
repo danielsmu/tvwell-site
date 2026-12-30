@@ -270,8 +270,8 @@ footer p+p{margin-top:10px}
   document.head.append(s);
   sender('e59823e8918757');
   const began = Date.now(), wait = setInterval(() => {
-   const input = box.querySelector('input');
-   if (input) { clearInterval(wait); state = 'ready'; see(); input.focus({preventScroll: true}); }
+   // Sender draws the form in its own shadow root, so look for its size, not its fields.
+   if (box.firstElementChild.offsetHeight > 100) { clearInterval(wait); state = 'ready'; see(); }
    else if (Date.now() - began > 8000) {
     // Blocked or offline: the button comes back as a plain link to the same form.
     clearInterval(wait); state = 'failed'; box.classList.remove('open'); box.innerHTML = again;
