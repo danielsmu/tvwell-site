@@ -39,7 +39,7 @@ section,footer{padding-inline:var(--side)}
 .glow{position:absolute;inset:-12% -8% 0;z-index:-1;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
 .glow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(50px) saturate(1.25);opacity:0;transition:opacity .9s var(--ease)}
 .glow img.on{opacity:.5}
-header{display:flex;align-items:center;justify-content:space-between;padding:24px var(--side)}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px max(var(--side),calc((100% - 1320px)/2))}
 .name{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:500;letter-spacing:-.035em;text-decoration:none}
 .name b{font-weight:800}
 .name svg{width:40px}
