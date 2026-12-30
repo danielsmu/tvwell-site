@@ -111,6 +111,10 @@ header>a:last-child{padding:10px 0;font-weight:600;font-size:17px}
 
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(32px,4vw,56px)}
 .coll .pair .shot{margin-top:0}
+.week figure{margin:0}
+.week figcaption{margin-top:18px;font-size:clamp(18px,1.5vw,20px);font-weight:650}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin-top:clamp(36px,4vw,56px)}
+.next p{margin-top:8px;color:#C9CDD4;max-width:30em}
 .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
 .zoom:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .view{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060709f5;overflow:auto;overscroll-behavior:contain}
@@ -125,10 +129,6 @@ header>a:last-child{padding:10px 0;font-weight:600;font-size:17px}
 .kids .in{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .away .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .kids,.away{padding-bottom:clamp(64px,7vw,108px)}
-.learn{padding-block:clamp(8px,2vw,32px) clamp(88px,10vw,152px)}
-.learn .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,5vw,80px);align-items:end}
-.learn p{color:#C9CDD4;max-width:32em;font-size:clamp(18px,1.5vw,20px)}
-.learn p+p{margin-top:14px}
 :is(.kids,.away) p{margin-top:20px;color:#C9CDD4;max-width:30em}
 :is(.kids,.away) p+p{margin-top:14px}
 .hands{display:flex;align-items:flex-start;justify-content:center;gap:clamp(16px,3vw,44px)}
@@ -164,11 +164,12 @@ footer p+p{margin-top:10px}
 
 @media(max-width:820px){
  body{font-size:17px}
- .hero .say,:is(.live,.coll) .copy,.learn .in,.kids .in,.away .in,.faq{grid-template-columns:minmax(0,1fr)}
+ .hero .say,:is(.live,.coll) .copy,.kids .in,.away .in,.faq{grid-template-columns:minmax(0,1fr)}
  .hero .tv{margin-inline:calc(6px - var(--side))}
  :is(.live,.coll,.kids) .shot{margin-inline:calc(6px - var(--side))}
  .away .in>div:last-child{order:-1}
- .pair{grid-template-columns:minmax(0,1fr)}
+ .pair,.next{grid-template-columns:minmax(0,1fr)}
+ .pair{gap:28px}
  .view img.wide{max-width:none;height:min(74dvh,620px);max-height:none;border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer.on,.cp,.pm{transition:none}}
@@ -207,6 +208,23 @@ footer p+p{margin-top:10px}
  </div>
  <div class="bezel shot"><img src="img/guide-4.webp" srcset="img/guide-4-1000.webp 1000w,img/guide-4.webp 2000w" sizes="(max-width:1400px) 92vw,1320px" width="2000" height="1125" loading="lazy" alt="Live TV in TVWell on Apple TV: the show that's on now, with the channel guide below it"></div>
 </div></section>
+<section class="coll week"><div class="in">
+ <div class="copy">
+  <h2>Saturday morning isn’t Tuesday night</h2>
+  <div><p>Turn on suggestions on Apple TV, and Home gets better at guessing what your house wants at this time of the week.</p>
+  <p>It’s off until you say yes. What it learns stays on that Apple TV, where we can’t see it, and you can clear it anytime.</p></div>
+ </div>
+ <div class="pair">
+ <figure><div class="bezel shot"><img src="img/morning-1.webp" srcset="img/morning-1-1000.webp 1000w,img/morning-1.webp 2000w" sizes="(max-width:820px) 96vw,650px" width="2000" height="1125" loading="lazy" alt="TVWell on a Saturday morning, with the family’s usual show first"></div><figcaption>Saturday, 8:05 in the morning</figcaption></figure>
+ <figure><div class="bezel shot"><img src="img/evening-1.webp" srcset="img/evening-1-1000.webp 1000w,img/evening-1.webp 2000w" sizes="(max-width:820px) 96vw,650px" width="2000" height="1125" loading="lazy" alt="TVWell on a Tuesday night, with a different show first"></div><figcaption>Tuesday, 9:10 at night</figcaption></figure>
+ </div>
+</div></section>
+<section class="kids"><div class="in">
+ <div><h2>Hand over the remote</h2>
+ <p>With Kids Mode on, kids only see what you’ve allowed.</p>
+ <p>Want to make an exception? Your passcode can open just one movie, then Kids Mode comes right back.</p></div>
+ <div class="bezel shot"><img src="img/kids-7.webp" srcset="img/kids-7-1000.webp 1000w,img/kids-7.webp 2000w" sizes="(max-width:820px) 96vw,860px" width="2000" height="1125" loading="lazy" alt="Kids Mode in TVWell on Apple TV, with large pictures of a few allowed movies and shows"></div>
+</div></section>
 <section class="coll"><div class="in">
  <div class="copy">
   <h2>Your own movies, in the same place</h2>
@@ -217,24 +235,18 @@ footer p+p{margin-top:10px}
  <div class="bezel shot"><img src="img/movie-2.webp" srcset="img/movie-2-1000.webp 1000w,img/movie-2.webp 2000w" sizes="(max-width:820px) 96vw,650px" width="2000" height="1125" loading="lazy" alt="A movie in TVWell on Apple TV, ready to resume with 1 hour 12 minutes left"></div>
  </div>
 </div></section>
-<section class="learn"><div class="in">
- <h2>Your favorites come&nbsp;first</h2>
- <div><p>Turn on suggestions on Apple TV, and the shows your family keeps coming back to move to the front of Home.</p>
- <p>They’re off until you say yes. What TVWell learns stays on that Apple TV, where we can’t see it, and you can erase it.</p></div>
-</div></section>
-<section class="kids"><div class="in">
- <div><h2>Hand over the remote</h2>
- <p>With Kids Mode on, kids only see what you’ve allowed.</p>
- <p>Want to make an exception? Your passcode can open just one movie, then Kids Mode comes right back.</p></div>
- <div class="bezel shot"><img src="img/kids-6.webp" srcset="img/kids-6-1000.webp 1000w,img/kids-6.webp 2000w" sizes="(max-width:820px) 96vw,860px" width="2000" height="1125" loading="lazy" alt="Kids Mode in TVWell on Apple TV, with large pictures of a few allowed movies and shows"></div>
-</div></section>
 <section class="live flip"><div class="in">
  <div class="copy">
-  <h2>In the works: channels of your own</h2>
+  <h2>In the works: channels of&nbsp;your own</h2>
   <div><p>Some nights you just want something on. We’re building channels made from your own movies and shows, so you can flip around until one looks good.</p>
   <p>There’s a 90s-style guide coming too, for anyone who misses it. It’s only there if you switch it on.</p></div>
  </div>
  <div class="bezel shot"><img src="img/retro-1.webp" srcset="img/retro-1-1000.webp 1000w,img/retro-1.webp 2000w" sizes="(max-width:1400px) 92vw,1320px" width="2000" height="1125" loading="lazy" alt="A 90s-style guide planned for TVWell on Apple TV, listing antenna channels and channels made from the owner’s own movies and shows"></div>
+ <div class="next">
+  <div><h3>What else were they in?</h3><p>Pick an actor and see what else of theirs you already own.</p></div>
+  <div><h3>Only channels worth having</h3><p>TVWell will look for the channels you can really get and tuck the useless ones away. You can always bring one back.</p></div>
+  <div><h3>TVWell on your Mac</h3><p>A Mac app is planned, for your movies, shows and live TV at your desk.</p></div>
+ </div>
 </div></section>
 <section class="away"><div class="in">
  <div class="hands">
