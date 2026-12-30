@@ -112,6 +112,14 @@ header>a:last-child{padding:10px 0;font-weight:600;font-size:17px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(32px,4vw,56px)}
 .coll .pair .shot{margin-top:0}
 .aside{margin-top:clamp(24px,2.4vw,34px);max-width:36em;font-size:clamp(18px,1.5vw,20px);color:#C9CDD4}
+.week .copy{align-items:start}
+.why{margin-top:16px}
+.why summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:650;color:var(--blue);cursor:pointer;list-style:none}
+.why summary::-webkit-details-marker{display:none}
+.why summary::after{content:"+";font-size:24px;line-height:1;font-weight:500}
+.why[open] summary::after{content:"\2212"}
+.why summary:hover{text-decoration:underline;text-underline-offset:4px}
+.why p:first-of-type{margin-top:6px!important}
 .week figure{margin:0}
 .week figcaption{margin-top:18px;font-size:clamp(18px,1.5vw,20px);font-weight:650}
 .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin-top:clamp(36px,4vw,56px)}
@@ -213,7 +221,10 @@ footer p+p{margin-top:10px}
  <div class="copy">
   <h2>Saturday morning isn’t Tuesday night</h2>
   <div><p>Turn on suggestions, and Home gets better at guessing what you want at this time of the week. Use them on your Apple TV, iPhone, iPad or all three.</p>
-  <p>Each one learns only from what’s watched on it, so the living room TV and your phone can have different ideas. It’s off until you say yes, what it learns stays on that device, and you can clear it anytime.</p></div>
+  <p>Each one learns only from what’s watched on it, so the living room TV and your phone can have different ideas. It’s off until you say yes, what it learns stays on that device, and you can clear it anytime.</p>
+  <details class="why"><summary>Why do we do it this way?</summary>
+   <p>We chose this on purpose. TVWell keeps what it learns on the device that learned it. We can’t see it. Even your other devices can’t see it. Your watching habits are your own.</p>
+   <p>If you use Plex, it still keeps your place and what you’ve watched, as it always has. What TVWell learns about your week isn’t sent there.</p></details></div>
  </div>
  <div class="pair">
  <figure><div class="bezel shot"><img src="img/morning-1.webp" srcset="img/morning-1-1000.webp 1000w,img/morning-1.webp 2000w" sizes="(max-width:820px) 96vw,650px" width="2000" height="1125" loading="lazy" alt="TVWell on a Saturday morning, with the family’s usual show first"></div><figcaption>Saturday, 8:05 in the morning</figcaption></figure>
