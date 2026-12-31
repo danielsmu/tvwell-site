@@ -123,6 +123,9 @@ header>a:last-child{padding:10px 0;font-weight:600;font-size:17px}
 .why p:first-of-type{margin-top:6px!important}
 .week figure{margin:0}
 .week figcaption{margin-top:18px;font-size:clamp(18px,1.5vw,20px);font-weight:650}
+.old{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);align-items:center;margin-top:clamp(28px,3vw,44px)}
+.old .shot{margin-top:0}
+.old p{margin-top:8px;color:#C9CDD4;max-width:26em}
 .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin-top:clamp(36px,4vw,56px)}
 .next p{margin-top:8px;color:#C9CDD4;max-width:30em}
 .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
@@ -179,7 +182,7 @@ footer p+p{margin-top:10px}
  .hero .tv{margin-inline:calc(6px - var(--side))}
  :is(.live,.coll,.kids) .shot{margin-inline:calc(6px - var(--side))}
  .away .in>div:last-child{order:-1}
- .pair,.next{grid-template-columns:minmax(0,1fr)}
+ .pair,.next,.old{grid-template-columns:minmax(0,1fr)}
  .pair{gap:28px}
  .view img.wide{max-width:none;height:min(74dvh,620px);max-height:none;border-radius:0}
 }
@@ -256,14 +259,18 @@ footer p+p{margin-top:10px}
 </div></section>
 <section class="live flip"><div class="in">
  <div class="copy">
-  <h2>Channels of&nbsp;your own</h2>
-  <div><p>Some nights you just want something on. Turn your own movies and shows into TV channels, then flip around until one looks good.</p>
-  <p>Miss the 90s? Switch on the old-school guide on Apple TV. If you don’t, you’ll never see it.</p></div>
+  <h2>TV channels, built from your own library</h2>
+  <div><p>TVWell looks at the movies and shows you own and builds channels out of them, like Cartoons, Family Movie Night, 80s Movies and Sci-Fi. Each one always has something on, so you can stop choosing and just watch.</p>
+  <p>There’s nothing to set up. Don’t want one? Turn it off. Want your favorite show on all day? Give it a channel.</p></div>
  </div>
- <div class="bezel shot"><img src="img/retro-1.webp" srcset="img/retro-1-1000.webp 1000w,img/retro-1.webp 2000w" sizes="(max-width:1400px) 92vw,1320px" width="2000" height="1125" loading="lazy" alt="A 90s-style guide in TVWell on Apple TV, listing antenna channels and channels made from the owner’s own movies and shows"></div>
+ <div class="bezel shot"><img src="img/channels-1.webp" srcset="img/channels-1-1000.webp 1000w,img/channels-1.webp 2000w" sizes="(max-width:1400px) 92vw,1320px" width="2000" height="1125" loading="lazy" alt="Channels TVWell built from someone’s own movies and shows, including Cartoons, Family Movie Night, 80s Movies, 90s Movies and Sci-Fi"></div>
+ <div class="old">
+  <div class="bezel shot"><img src="img/retro-2.webp" srcset="img/retro-2-1000.webp 1000w,img/retro-2.webp 2000w" sizes="(max-width:820px) 96vw,650px" width="2000" height="1125" loading="lazy" alt="The same channels in TVWell’s optional 90s-style guide"></div>
+  <div><h3>Miss the 90s?</h3><p>Switch on the old-school guide on Apple TV. If you don’t, you’ll never see it.</p></div>
+ </div>
  <div class="next">
   <div><h3>What else were they in?</h3><p>Pick an actor and see what else of theirs you already own.</p></div>
-  <div><h3>Next: only channels worth having</h3><p>TVWell will look for the channels you can really get and tuck the useless ones away. You can always bring one back.</p></div>
+  <div><h3>Next: only channels worth having</h3><p>TVWell will look for the live channels you can really get and tuck the useless ones away. You can always bring one back.</p></div>
   <div><h3>Next: TVWell on your Mac</h3><p>A Mac app is planned, for your movies, shows and live TV at your desk.</p></div>
  </div>
 </div></section>
