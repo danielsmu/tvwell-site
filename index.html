@@ -123,9 +123,19 @@ header>a:last-child{padding:10px 0;font-weight:600;font-size:17px}
 .why p:first-of-type{margin-top:6px!important}
 .week figure{margin:0}
 .week figcaption{margin-top:18px;font-size:clamp(18px,1.5vw,20px);font-weight:650}
-.old{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);align-items:center;margin-top:clamp(28px,3vw,44px)}
-.old .shot{margin-top:0}
-.old p{margin-top:8px;color:#C9CDD4;max-width:26em}
+.demo{position:relative}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#04051A;border-radius:clamp(8px,1.3vw,19px)}
+.under{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:18px;min-height:56px}
+.under .line{margin:0;font-size:clamp(18px,1.7vw,23px);line-height:1.35;font-weight:600}
+.under>div{display:flex;gap:10px;flex:none}
+.under button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#242830;color:var(--text);font:650 17px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.under .loud{background:var(--text);color:#111318}
+.under button:hover{background:#323741}.under .loud:hover{background:#fff}
+.under button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.nineties figure{margin:0}
+.nineties figcaption{margin-top:18px;font-size:clamp(18px,1.5vw,20px);font-weight:650}
+.nineties .pair{margin-top:clamp(28px,3vw,44px)}
+.nineties .tiny{margin-top:24px;color:var(--soft);font-size:16px}
 .next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,64px);margin-top:clamp(36px,4vw,56px)}
 .next p{margin-top:8px;color:#C9CDD4;max-width:30em}
 .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit}
@@ -184,8 +194,9 @@ footer p+p{margin-top:10px}
  .hero .tv{margin-inline:calc(6px - var(--side))}
  :is(.live,.coll,.kids) .shot{margin-inline:calc(6px - var(--side))}
  .away .in>div:last-child{order:-1}
- .pair,.next,.old{grid-template-columns:minmax(0,1fr)}
+ .pair,.next{grid-template-columns:minmax(0,1fr)}
  .pair{gap:28px}
+ .under{flex-direction:column;align-items:flex-start}.under .line{min-height:2.7em}
  .view img.wide{max-width:none;height:min(74dvh,620px);max-height:none;border-radius:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layer.on,.cp,.pm,.cards{transition:none}}
@@ -224,6 +235,20 @@ footer p+p{margin-top:10px}
   <p>Halfway through a movie you already own? On Apple TV, play your own copy from the start.</p></div>
  </div>
  <div class="bezel shot"><img src="img/guide-7.webp" srcset="img/guide-7-1000.webp 1000w,img/guide-7.webp 2000w" sizes="(max-width:1400px) 92vw,1320px" width="2000" height="1125" loading="lazy" alt="Live TV in TVWell on Apple TV: a local weatherman beside a radar storm shaped like a flamingo, above a guide with news, live basketball and a game show"></div>
+</div></section>
+<section class="coll nineties"><div class="in">
+ <div class="copy">
+  <h2>Remember when the guide had a host?</h2>
+  <div><p>Turn on the 90s guide on Apple TV. The listings roll by on their own, the music is gloriously cheesy, and somebody in a good blazer tells you what’s on. Your live channels are in it, and so are the ones built from your own library.</p>
+  <p>In between, it plays trailers for movies and shows you already own. Like one? Press it and there it is.</p></div>
+ </div>
+ <div class="bezel shot demo"><video src="img/90s-demo-1.mp4" poster="img/90s-poster-1.webp" width="1440" height="810" muted playsinline loop preload="none" aria-label="The 90s guide in TVWell: a daytime host in a teal blazer, then a late-night host with a large coffee, above listings that roll by"><track kind="captions" srclang="en" label="English" src="img/90s-demo-1.vtt"></video></div>
+ <div class="under"><p class="line" data-rest="Best with the sound on.">Best with the sound on.</p><div><button type="button" class="loud">Play with sound</button><button type="button" class="hold">Play</button></div></div>
+ <div class="pair">
+ <figure><div class="bezel shot"><img src="img/90s-saturday-1.webp" srcset="img/90s-saturday-1-900.webp 900w,img/90s-saturday-1.webp 1600w" sizes="(max-width:820px) 96vw,650px" width="1600" height="900" loading="lazy" alt="The 90s guide on a Saturday morning, with a host in a purple and teal windbreaker above the kids’ channels"></div><figcaption>Saturday mornings get their own guy</figcaption></figure>
+ <figure><div class="bezel shot"><img src="img/90s-night-1.webp" srcset="img/90s-night-1-900.webp 900w,img/90s-night-1.webp 1600w" sizes="(max-width:820px) 96vw,650px" width="1600" height="900" loading="lazy" alt="The 90s guide at night, with a host in a patterned sweater and a city skyline behind him, above football and movies"></div><figcaption>So does the night shift</figcaption></figure>
+ </div>
+ <p class="tiny">It’s off until you turn it on in Settings. Our hosts are AI-generated. The coffee habit is all ours.</p>
 </div></section>
 <section class="coll week"><div class="in">
  <div class="copy">
@@ -266,10 +291,6 @@ footer p+p{margin-top:10px}
   <p>There’s nothing to set up. Don’t want one? Turn it off. Want your favorite show on all day? Give it a channel.</p></div>
  </div>
  <div class="bezel shot"><img src="img/channels-1.webp" srcset="img/channels-1-1000.webp 1000w,img/channels-1.webp 2000w" sizes="(max-width:1400px) 92vw,1320px" width="2000" height="1125" loading="lazy" alt="Channels TVWell built from someone’s own movies and shows, including Cartoons, Family Movie Night, 80s Movies, 90s Movies and Sci-Fi"></div>
- <div class="old">
-  <div class="bezel shot"><img src="img/retro-2.webp" srcset="img/retro-2-1000.webp 1000w,img/retro-2.webp 2000w" sizes="(max-width:820px) 96vw,650px" width="2000" height="1125" loading="lazy" alt="The same channels in TVWell’s optional 90s-style guide"></div>
-  <div><h3>Miss the 90s?</h3><p>Switch on the old-school guide on Apple TV. If you don’t, you’ll never see it.</p></div>
- </div>
  <div class="next">
   <div><h3>What else were they in?</h3><p>Pick an actor to see their other movies and shows, and which ones you already own.</p></div>
   <div><h3>Next: only channels worth having</h3><p>TVWell will look for the live channels you can really get and tuck the useless ones away. You can always bring one back.</p></div>
@@ -379,6 +400,26 @@ footer p+p{margin-top:10px}
   o.disconnect();
   [[1, 2000], [2, 3900], [3, 5800], [2, 7900], [1, 8600], [0, 9300]].forEach(([n, at]) => setTimeout(() => touched || show(n), at));
  }, {threshold: .5}).observe(document.querySelector('.stage'));
+})();
+(() => {
+ // The 90s guide plays silently while it is on screen. The button starts it over with the sound on.
+ const box = document.querySelector('.nineties'), v = box.querySelector('video'), line = box.querySelector('.line'), loud = box.querySelector('.loud'), hold = box.querySelector('.hold'), cues = v.textTracks[0];
+ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+ let held = calm, seen = false;
+ const play = () => v.play().catch(() => {});
+ const say = () => { hold.textContent = v.paused ? 'Play' : 'Pause'; loud.textContent = v.muted ? 'Play with sound' : 'Sound off'; };
+ cues.mode = 'hidden';
+ cues.addEventListener('cuechange', () => { line.textContent = cues.activeCues.length ? '“' + cues.activeCues[0].text + '”' : line.dataset.rest; });
+ ['play', 'pause', 'volumechange'].forEach(e => v.addEventListener(e, say));
+ loud.addEventListener('click', () => {
+  if (!v.muted) { v.muted = true; return; }
+  v.muted = false; v.currentTime = 0; held = false; play();
+ });
+ hold.addEventListener('click', () => { held = !v.paused; held ? v.pause() : play(); });
+ new IntersectionObserver(e => {
+  seen = e[e.length - 1].isIntersecting;
+  if (!seen) v.pause(); else if (!held) play();
+ }, {threshold: .35}).observe(v);
 })();
 (() => {
  // Every app picture opens larger; on a phone it fills the height and slides sideways.
